@@ -2,68 +2,272 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drop a Message</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11130f">
+    <title>Contact — BushDev</title>
     <style>
+        :root {
+            color-scheme: dark;
+            --bg: #11130f;
+            --panel: #171a15;
+            --text: #eeeFE8;
+            --muted: #969b8e;
+            --line: #30352b;
+            --green: #9be65a;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            background-color: #0c0c0c;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
             margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        .page {
+            width: min(100% - 48px, 1040px);
+            margin: 0 auto;
+        }
+
+        header {
+            min-height: 82px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 24px;
-            box-sizing: border-box;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
         }
-        .container {
-            border: 1px solid #222;
-            padding: 30px;
-            background-color: #111;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            max-width: 450px;
+
+        .wordmark {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            text-decoration: none;
+        }
+
+        .section-name {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: clamp(40px, 9vw, 120px);
+            padding: 105px 0 115px;
+            align-items: start;
+        }
+
+        .intro { max-width: 370px; }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin: 0 0 22px;
+        }
+
+        h1 {
+            margin: 0;
+            max-width: 360px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(42px, 6vw, 66px);
+            font-weight: 400;
+            line-height: 1.02;
+            letter-spacing: -2px;
+        }
+
+        .intro-copy {
+            margin: 24px 0 0;
+            max-width: 330px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .form-wrap { width: 100%; }
+
+        .form-heading {
+            margin: 4px 0 27px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid var(--line);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin: 0 0 8px;
+            color: #d8dbd1;
+            font-size: 13px;
+        }
+
+        .optional {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        input, textarea {
+            display: block;
             width: 100%;
-            box-sizing: border-box;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: var(--panel);
+            color: var(--text);
+            padding: 13px 14px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 140ms ease;
         }
-        h1 { color: #00adb5; margin-top: 0; margin-bottom: 5px; font-size: 24px; }
-        .subtitle { color: #666; margin-bottom: 20px; font-size: 14px; line-height: 1.5; }
+
+        input { height: 47px; }
         textarea {
-            width: 100%; height: 150px; background-color: #1a1a1a; color: #ffffff;
-            border: 1px solid #333; border-radius: 4px; padding: 12px;
-            font-family: Arial, sans-serif; resize: vertical; box-sizing: border-box; margin-bottom: 5px;
+            min-height: 175px;
+            resize: vertical;
         }
-        textarea:focus { outline: none; border-color: #00adb5; }
+
+        input:focus, textarea:focus { border-color: var(--green); }
+        input::placeholder, textarea::placeholder { color: #73796d; }
+
+        .field { margin-bottom: 21px; }
+
         button {
-            width: 100%; background-color: #ff007f; color: white; border: none;
-            padding: 12px; border-radius: 4px; font-weight: bold; font-size: 16px;
-            cursor: pointer; margin-top: 15px;
+            min-height: 47px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 3px;
+            background: var(--green);
+            color: #172011;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 140ms ease, transform 140ms ease;
         }
-        button:hover { background-color: #e0006c; }
-        button:disabled { background-color: #444; color: #888; cursor: not-allowed; }
-        .back-link { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 13px; }
-        .back-link:hover { color: #999; }
-        [data-fs-success] { color: #00adb5; font-weight: bold; text-align: center; margin-bottom: 15px; }
-        [data-fs-error] { color: #cc0000; font-size: 13px; margin-bottom: 10px; display: block; }
+
+        button:hover { background: #b0f47a; }
+        button:active { transform: translateY(1px); }
+        button:disabled { opacity: .55; cursor: wait; }
+
+        [data-fs-success] {
+            margin: 0 0 20px;
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        [data-fs-error] {
+            display: block;
+            margin-top: 7px;
+            color: #ff8c82;
+            font-size: 12px;
+        }
+
+        footer {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        footer a:hover { color: var(--green); }
+
+        @media (max-width: 680px) {
+            .page { width: min(100% - 36px, 520px); }
+            header { min-height: 70px; }
+            main {
+                grid-template-columns: 1fr;
+                gap: 45px;
+                padding: 65px 0 75px;
+            }
+            h1 { max-width: 420px; }
+            .intro-copy { margin-top: 17px; }
+            footer { min-height: 68px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Contact BushDev</h1>
-        <div class="subtitle">Leave a message, idea, or feedback. Drop your email if you need a reply!</div>
-        <div data-fs-success></div>
-        <div data-fs-error></div>
-        <form id="contact-form">
-            <textarea id="message" name="message" placeholder="Type your message here..." data-fs-field required></textarea>
-            <span data-fs-error="message"></span>
-            <button type="submit" data-fs-submit-btn>Submit Message</button>
-        </form>
-        <a class="back-link" href="/">&larr; Return Hub</a>
+    <div class="page">
+        <header>
+            <a class="wordmark" href="/">BushDev</a>
+            <span class="section-name">Contact</span>
+        </header>
+
+        <main>
+            <section class="intro">
+                <p class="eyebrow">Get in touch</p>
+                <h1>Got something to say?</h1>
+                <p class="intro-copy">
+                    Questions, feedback, project ideas — whatever's on your mind,
+                    send it over. I'll get back to you if a reply is needed.
+                </p>
+            </section>
+
+            <section class="form-wrap">
+                <h2 class="form-heading">Send a message</h2>
+                <div data-fs-success></div>
+                <div data-fs-error></div>
+
+                <form id="contact-form">
+                    <div class="field">
+                        <label for="name">Name <span class="optional">(optional)</span></label>
+                        <input id="name" name="name" type="text" placeholder="What should I call you?" data-fs-field>
+                        <span data-fs-error="name"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email <span class="optional">(optional — only if you want a reply)</span></label>
+                        <input id="email" name="email" type="email" placeholder="you@example.com" data-fs-field>
+                        <span data-fs-error="email"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message..." data-fs-field required></textarea>
+                        <span data-fs-error="message"></span>
+                    </div>
+
+                    <button type="submit" data-fs-submit-btn>Send message</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <span>© BushDev</span>
+            <a href="/">← Back to the hub</a>
+        </footer>
     </div>
+
     <script>
-        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-        formspree('initForm', { formElement: '#contact-form', formId: 'mdajlkql' });
+        window.formspree = window.formspree || function () {
+            (formspree.q = formspree.q || []).push(arguments);
+        };
+        formspree('initForm', {
+            formElement: '#contact-form',
+            formId: 'mdajlkql'
+        });
     </script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
