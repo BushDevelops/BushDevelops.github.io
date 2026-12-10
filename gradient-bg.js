@@ -28,30 +28,34 @@
     "  will-change: transform;",
     "}",
     ".gradient-bg-root .blob-1 {",
-    "  width: 46vw;",
-    "  height: 46vw;",
+    "  width: max(46vw, 360px);",
+    "  height: max(46vw, 360px);",
     "  left: -10vw;",
     "  top: -10vw;",
     "  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);",
     "  animation: drift1 26s ease-in-out infinite;",
     "}",
     ".gradient-bg-root .blob-2 {",
-    "  width: 38vw;",
-    "  height: 38vw;",
+    "  width: max(38vw, 300px);",
+    "  height: max(38vw, 300px);",
     "  right: -8vw;",
     "  bottom: -8vw;",
     "  background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);",
     "  animation: drift2 32s ease-in-out infinite;",
     "}",
     ".gradient-bg-root .blob-3 {",
-    "  width: 30vw;",
-    "  height: 30vw;",
+    "  width: max(30vw, 260px);",
+    "  height: max(30vw, 260px);",
     "  left: 50%;",
     "  top: 50%;",
-    "  margin-left: -15vw;",
-    "  margin-top: -15vw;",
+    "  margin-left: min(-15vw, -130px);",
+    "  margin-top: min(-15vw, -130px);",
     "  background: radial-gradient(circle, #db2777 0%, transparent 70%);",
     "  opacity: 0.32;",
+    "}",
+    "@media (max-width: 768px) {",
+    "  .gradient-bg-root .blob { filter: blur(60px); opacity: 0.5; }",
+    "  .gradient-bg-root .blob-3 { opacity: 0.42; }",
     "}",
     "@keyframes drift1 {",
     "  0%, 100% { transform: translate(0, 0) scale(1); }",
@@ -98,8 +102,9 @@
     { passive: true },
   );
 
+  ["touchstart", "touchmove"].forEach(function (evt) {
   window.addEventListener(
-    "touchmove",
+    evt,
     function (e) {
       if (e.touches && e.touches[0]) {
         setTarget(e.touches[0].clientX, e.touches[0].clientY);
@@ -107,6 +112,7 @@
     },
     { passive: true },
   );
+  });
 
   function tick() {
     // Ease toward the target so the blob glides instead of snapping.
@@ -114,9 +120,9 @@
     currentY += (targetY - currentY) * 0.06;
     cursorBlob.style.transform =
       "translate3d(" +
-      (currentX - window.innerWidth * 0.15) +
+      (currentX - cursorBlob.offsetWidth / 2) +
       "px," +
-      (currentY - window.innerHeight * 0.15) +
+      (currentY - cursorBlob.offsetHeight / 2) +
       "px,0)";
     cursorBlob.style.left = "0";
     cursorBlob.style.top = "0";
