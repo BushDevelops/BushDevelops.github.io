@@ -111,6 +111,32 @@ header .btn { animation-delay: .1s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* --- Work gallery --- */
+.slide.work-card { cursor: pointer; }
+.slide.work-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.slide.work-card.active { outline-color: #fff; background: #2A2A2A; }
+.open-hint { display: inline-flex; align-items: center; gap: 6px; color: #E0E0E0; font-size: 13px; font-weight: 600; }
+.open-hint em { font-style: normal; display: inline-block; transition: transform .3s; }
+.work-card.active .open-hint em { transform: rotate(180deg); }
+.work { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+.work.open { grid-template-rows: 1fr; }
+.work > .work-inner { overflow: hidden; min-height: 0; }
+.work-box { margin-top: 8px; padding: 24px; background: #1E1E1E; border-radius: 12px; outline: 1px solid #3A3A3A; outline-offset: -1px; opacity: 0; transform: translateY(-8px); transition: opacity .35s, transform .35s; }
+.work.open .work-box { opacity: 1; transform: none; }
+.work-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.work-head h3 { margin: 0; font-size: 24px; font-weight: 700; }
+.work-close { background: none; border: 1px solid #515151; color: #fff; border-radius: 10px; padding: 8px 12px; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.work-close:hover { background: #2A2A2A; }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.work-item { background: #242424; border-radius: 10px; overflow: hidden; outline: 1px solid #3A3A3A; outline-offset: -1px; }
+.work-item .media { aspect-ratio: 16 / 10; background: #101010; }
+.work-item .media img, .work-item .media iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.work-item .text { padding: 14px 16px 16px; }
+.work-item h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+.work-item p { margin: 0; color: #BDBDBD; font-size: 14px; line-height: 21px; }
+.work-empty { color: #BDBDBD; font-size: 15px; line-height: 23px; padding: 24px 0 8px; text-align: center; }
+@media (max-width: 760px) { .work-box { padding: 16px; } .work-head h3 { font-size: 20px; } }
 </style>
 </head>
 <body>
@@ -127,20 +153,20 @@ header .btn { animation-delay: .1s; }
 <section class="carousel">
 <div class="heading"><h2>Explore categories</h2><span>03 ITEMS</span></div>
 <div class="track">
-<article class="slide">
+<article class="slide work-card" data-cat="uiux" role="button" tabindex="0" aria-expanded="false" aria-controls="work">
 <div class="copy">
 <div class="idx"><b>01</b><span>/ 03</span></div>
-<div class="details"><h3>UI/UX Design</h3><p style="max-width:278px">Interfaces and experiences designed around the people who use them.</p></div>
+<div class="details"><h3>UI/UX Design</h3><p style="max-width:278px">Interfaces and experiences designed around the people who use them.</p><span class="open-hint">See work <em>↓</em></span></div>
 </div>
 <div class="panel light"><div class="panel-inner">
 <i style="width:1px;height:228px;left:38px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:78px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:118px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:158px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:198px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:238px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:278px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:318px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:358px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:398px;top:46px;background:#BFBFBB"></i><i style="width:1px;height:228px;left:438px;top:46px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:46px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:86px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:126px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:166px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:206px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:246px;background:#BFBFBB"></i><i style="width:400px;height:1px;left:38px;top:274px;background:#BFBFBB"></i><i style="width:5px;height:5px;left:36px;top:44px;background:#333"></i><i style="width:5px;height:5px;left:36px;top:272px;background:#333"></i><i style="width:5px;height:5px;left:436px;top:44px;background:#333"></i><i style="width:5px;height:5px;left:436px;top:272px;background:#333"></i>
 <span style="left:38px;top:20px;color:#252525;font-size:11px;font-weight:600;line-height:16px;letter-spacing:2.8px">DESIGN</span><span style="left:53px;top:88px;color:#171717;font-size:108px;font-weight:700;line-height:122px">UI/UX</span><span style="left:38px;top:285px;color:#252525;font-size:10px;font-weight:600;line-height:16px;letter-spacing:1.7px">INTERFACES / EXPERIENCES</span>
 </div></div>
 </article>
-<article class="slide">
+<article class="slide work-card" data-cat="film" role="button" tabindex="0" aria-expanded="false" aria-controls="work">
 <div class="copy">
 <div class="idx"><b>02</b><span>/ 03</span></div>
-<div class="details"><h3>Film</h3><p style="max-width:211px">Stories told through moving images, from concept to final cut.</p></div>
+<div class="details"><h3>Film</h3><p style="max-width:211px">Stories told through moving images, from concept to final cut.</p><span class="open-hint">See work <em>↓</em></span></div>
 </div>
 <div class="panel dark"><div class="panel-inner">
 <i style="width:476px;height:18px;left:0;top:35px;background:#262626"></i><i style="width:14px;height:8px;left:14px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:42px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:70px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:98px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:126px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:154px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:182px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:210px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:238px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:266px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:294px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:322px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:350px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:378px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:406px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:434px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:462px;top:40px;background:#AAA;border-radius:2px"></i><i style="width:476px;height:18px;left:0;top:267px;background:#262626"></i><i style="width:14px;height:8px;left:14px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:42px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:70px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:98px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:126px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:154px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:182px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:210px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:238px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:266px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:294px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:322px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:350px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:378px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:406px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:434px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:14px;height:8px;left:462px;top:272px;background:#AAA;border-radius:2px"></i><i style="width:432px;height:1px;left:22px;top:69px;background:#555"></i><i style="width:432px;height:1px;left:22px;top:250px;background:#555"></i><i style="width:1px;height:182px;left:22px;top:69px;background:#555"></i><i style="width:1px;height:182px;left:453px;top:69px;background:#555"></i>
@@ -159,6 +185,10 @@ header .btn { animation-delay: .1s; }
 </a>
 </div>
 <div class="hint">Scroll sideways to browse <span>→</span></div>
+<div class="work" id="work" aria-live="polite"><div class="work-inner"><div class="work-box">
+<div class="work-head"><h3 id="work-title">Work</h3><button class="work-close" type="button">Close ✕</button></div>
+<div class="work-grid" id="work-grid"></div>
+</div></div></div>
 </section>
 </div></main>
 <footer><div class="wrap">BushGen</div></footer>
@@ -171,6 +201,49 @@ header .btn { animation-delay: .1s; }
   window.addEventListener('resize', fitPanels);
   window.addEventListener('load', fitPanels);
   fitPanels();
+</script>
+<script>
+  /* ===== YOUR WORK — edit this list =====
+     image: path to a picture in the bushgen folder, e.g. "work/game-menu.png"
+     youtube: a YouTube video ID (the part after v=), used instead of image
+  */
+  var WORK = {
+    uiux: { title: "UI/UX Design", items: [
+      // { title: "Game menu", text: "Main menu for a Polytoria game.", image: "work/game-menu.png" },
+    ]},
+    film: { title: "Film", items: [
+      // { title: "Short film", text: "A 2-minute short.", youtube: "VIDEO_ID" },
+    ]}
+  };
+
+  (function () {
+    var box = document.getElementById('work'), grid = document.getElementById('work-grid'),
+        title = document.getElementById('work-title'), current = null;
+    function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function render(cat) {
+      var d = WORK[cat]; title.textContent = d.title;
+      grid.className = d.items.length ? 'work-grid' : '';
+      grid.innerHTML = d.items.length ? d.items.map(function (it) {
+        var media = it.youtube
+          ? '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(it.youtube) + '" title="' + esc(it.title) + '" allowfullscreen loading="lazy"></iframe>'
+          : '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" />';
+        return '<div class="work-item"><div class="media">' + media + '</div><div class="text"><h4>' + esc(it.title) + '</h4><p>' + esc(it.text) + '</p></div></div>';
+      }).join('') : '<div class="work-empty">New ' + d.title + ' work is on the way. Check back soon!</div>';
+    }
+    function setActive(cat) {
+      current = cat;
+      document.querySelectorAll('.work-card').forEach(function (c) {
+        var on = c.dataset.cat === cat; c.classList.toggle('active', on); c.setAttribute('aria-expanded', on);
+      });
+      box.classList.toggle('open', !!cat);
+      if (cat) { render(cat); setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120); }
+    }
+    document.querySelectorAll('.work-card').forEach(function (c) {
+      c.addEventListener('click', function () { setActive(current === c.dataset.cat ? null : c.dataset.cat); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+    });
+    document.querySelector('.work-close').addEventListener('click', function () { setActive(null); });
+  })();
 </script>
 </body>
 </html>
