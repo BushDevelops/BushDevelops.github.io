@@ -82,9 +82,35 @@ footer .wrap { padding-top: 48px; padding-bottom: 48px; font-size: 20px; font-we
   .details p { font-size: 15px; line-height: 22px; }
   footer .wrap { padding-top: 32px; padding-bottom: 32px; }
 }
-a.contact-card { color: inherit; text-decoration: none; cursor: pointer; transition: outline-color .2s, background .2s; }
+a.contact-card { color: inherit; text-decoration: none; cursor: pointer; }
 a.contact-card:hover { outline-color: #6A6A6A; background: #2A2A2A; }
 a.contact-card:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* --- Animations --- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes logoGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 50% { filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); } }
+header .wrap > * { animation: fadeDown .6s cubic-bezier(.2,.7,.2,1) both; }
+header .btn { animation-delay: .1s; }
+.logo { animation: fadeDown .6s cubic-bezier(.2,.7,.2,1) both, logoGlow 4s ease-in-out 1s infinite; }
+.intro h1 { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .15s both; }
+.intro p { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .3s both; }
+.heading { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) .45s both; }
+.slide { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; transition: transform .25s ease, outline-color .25s, background .25s; }
+.slide:nth-child(1) { animation-delay: .55s; }
+.slide:nth-child(2) { animation-delay: .67s; }
+.slide:nth-child(3) { animation-delay: .79s; }
+.slide:hover { transform: translateY(-4px); outline-color: #555; }
+.panel-inner span { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.slide:hover .panel-inner span:nth-of-type(2) { transform: translateX(10px); }
+.hint { animation: fadeUp .7s ease .9s both; }
+.hint span { display: inline-block; animation: nudge 1.6s ease-in-out 1.6s infinite; }
+.btn { transition: background .2s, transform .2s; }
+.btn:hover { transform: translateY(-1px); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
