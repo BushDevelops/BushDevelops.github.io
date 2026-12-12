@@ -3,4 +3,4 @@ I love projects
 
 
 
-Also my website is vibecoded but i make all the website designs and such (im a ui designer)
+Also my website is *AI ASSISTED* but i make all the website designs and such (im a ui designer)
