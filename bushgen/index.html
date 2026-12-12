@@ -131,12 +131,17 @@ header .btn { animation-delay: .1s; }
 .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .work-item { background: #242424; border-radius: 10px; overflow: hidden; outline: 1px solid #3A3A3A; outline-offset: -1px; }
 .work-item .media { aspect-ratio: 16 / 10; background: #101010; }
+.work-item .media.tall { aspect-ratio: 9 / 16; }
+.work-note { margin: -8px 0 18px; color: #BDBDBD; font-size: 14px; line-height: 21px; }
+.work-note a { color: #fff; }
 .work-item .media img, .work-item .media iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
 .work-item .text { padding: 14px 16px 16px; }
 .work-item h4 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
 .work-item p { margin: 0; color: #BDBDBD; font-size: 14px; line-height: 21px; }
 .work-empty { color: #BDBDBD; font-size: 15px; line-height: 23px; padding: 24px 0 8px; text-align: center; }
-@media (max-width: 760px) { .work-box { padding: 16px; } .work-head h3 { font-size: 20px; } }
+@media (max-width: 760px) { .work-box { padding: 16px; } .work-head h3 { font-size: 20px; }
+  .work-grid.shorts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
+  .work-grid.shorts .work-item { flex: 0 0 72%; scroll-snap-align: start; } }
 /* --- Game panel --- */
 .panel.game { background: #121212; }
 .hp { animation: hp 3.2s ease-in-out infinite; }
@@ -222,6 +227,7 @@ button.hint:hover { color: #fff; }
 <button class="hint" id="browse" type="button" aria-label="Show next category"><b id="browse-label">Scroll sideways to browse</b> <span id="browse-arrow" aria-hidden="true">→</span></button>
 <div class="work" id="work" aria-live="polite"><div class="work-inner"><div class="work-box">
 <div class="work-head"><h3 id="work-title">Work</h3><button class="work-close" type="button">Close ✕</button></div>
+<p class="work-note" id="work-note" hidden></p>
 <div class="work-grid" id="work-grid"></div>
 </div></div></div>
 </section>
@@ -270,7 +276,11 @@ button.hint:hover { color: #fff; }
     uiux: { title: "UI/UX Design", items: [
       // { title: "Game menu", text: "Main menu for a Polytoria game.", image: "work/game-menu.png" },
     ]},
-    film: { title: "Film", items: [
+    film: { title: "Film", note: 'In This Town: a Roblox short series with 60+ subscribers. Concepts and scripts by BushGen, animated with AI tools. <a href="https://www.youtube.com/@InThisTownDev" target="_blank" rel="noreferrer">Watch the channel ↗</a>', items: [
+      // vertical: true shows a phone-shaped player for YouTube Shorts
+      { title: "If you lie, you turn into a burger", text: "Our most-watched short so far, with 7.8K views.", youtube: "y51mhWvU2fU", vertical: true },
+      { title: "A monster knocks on your door", text: "A creepy knock, and a game you have to play.", youtube: "GUnb9zJ-G4s", vertical: true },
+      { title: "The Jupiter 2011 incident", text: "A town that commemorates something it shouldn't.", youtube: "LIF265VNUFo", vertical: true },
       // { title: "Short film", text: "A 2-minute short.", youtube: "VIDEO_ID" },
     ]},
     games: { title: "Game Development", items: [
@@ -280,16 +290,17 @@ button.hint:hover { color: #fff; }
 
   (function () {
     var box = document.getElementById('work'), grid = document.getElementById('work-grid'),
-        title = document.getElementById('work-title'), current = null;
+        title = document.getElementById('work-title'), note = document.getElementById('work-note'), current = null;
     function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function render(cat) {
       var d = WORK[cat]; title.textContent = d.title;
-      grid.className = d.items.length ? 'work-grid' : '';
+      note.innerHTML = d.note || ''; note.hidden = !d.note;
+      grid.className = d.items.length ? 'work-grid' + (d.items.every(function (it) { return it.vertical; }) ? ' shorts' : '') : '';
       grid.innerHTML = d.items.length ? d.items.map(function (it) {
         var media = it.youtube
           ? '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(it.youtube) + '" title="' + esc(it.title) + '" allowfullscreen loading="lazy"></iframe>'
           : '<img src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy" />';
-        return '<div class="work-item"><div class="media">' + media + '</div><div class="text"><h4>' + esc(it.title) + '</h4><p>' + esc(it.text) + '</p></div></div>';
+        return '<div class="work-item"><div class="media' + (it.vertical ? ' tall' : '') + '">' + media + '</div><div class="text"><h4>' + esc(it.title) + '</h4><p>' + esc(it.text) + '</p></div></div>';
       }).join('') : '<div class="work-empty">New ' + d.title + ' work is on the way. Check back soon!</div>';
     }
     function setActive(cat) {
